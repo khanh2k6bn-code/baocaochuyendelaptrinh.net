@@ -1,8 +1,8 @@
-# Phần Mềm Quản Lý Cửa Hàng Sữa Vinamilk (C# Windows Forms — Kiến Trúc 3 Tầng)
+# Phần Mềm Quản Lý Cửa Hàng Sữa Vinamilk 
 
 Đồ án học phần **Lập trình .NET** — Khoa Điện toán và Công nghệ số Năng lượng, **Trường Đại học Điện lực**.
 
-- **Nhóm sinh viên thực hiện:** Nguyễn Thừa Khánh (`24810310458`), Vũ Đức Dương, Đinh Văn Quang — Lớp **D19CNPM5**
+- **Nhóm sinh viên thực hiện:** Nguyễn Thừa Khánh, Vũ Đức Dương, Đinh Văn Quang — Lớp **D19CNPM5**
 - **Giảng viên hướng dẫn:** ThS. Cấn Đức Hiệp
 - **Ngôn ngữ lập trình:** **100% C# (.NET 8.0)**
 - **Công nghệ sử dụng:** Windows Forms (WinForms), ADO.NET (`Microsoft.Data.SqlClient`), Microsoft SQL Server, kiến trúc phân lớp 3 tầng **GUI – BUS – DAL – DTO**.
