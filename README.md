@@ -33,7 +33,7 @@
 
 ---
 
-## 2. Cấu trúc thư mục dự án (Kiến trúc 3 tầng chuẩn DTO – DAL – BUS – GUI)
+## 2. Cấu trúc thư mục dự án 
 
 ```text
 QLCuaHangSuaVinamilk/
@@ -130,85 +130,42 @@ Cơ sở dữ liệu **`QLCuaHangSuaVinamilk`** được chuẩn hóa đạt chu
 
 ---
 
-## 4. Hướng dẫn cài đặt và chạy chương trình
 
-### 4.1. Yêu cầu môi trường
-- **Hệ điều hành:** Windows 10 / Windows 11 (64-bit)
-- **IDE:** Microsoft **Visual Studio 2022** (đã cài workload *.NET desktop development*)
-- **SDK:** **.NET 8.0 SDK**
-- **Cơ sở dữ liệu:** **Microsoft SQL Server 2019 / 2022** (hoặc SQL Server Express) và **SQL Server Management Studio (SSMS)**
+## 4. Giao diện chạy thực tế của hệ thống
 
-### 4.2. Các bước cài đặt và khởi chạy
-
-**Bước 1: Tạo Cơ sở dữ liệu và nạp dữ liệu mẫu**
-1. Mở **SQL Server Management Studio (SSMS)** và đăng nhập vào máy chủ SQL Server.
-2. Mở tệp **`Database/QLCuaHangSuaVinamilk.sql`**.
-3. Nhấn **Execute (F5)** để tạo cơ sở dữ liệu `QLCuaHangSuaVinamilk`, 11 bảng, Stored Procedures, Trigger và bộ dữ liệu mẫu Vinamilk.
-
-**Bước 2: Kiểm tra chuỗi kết nối SQL Server**
-Mở tệp **`DAL/DataProvider.cs`** và chỉnh `Data Source` cho khớp với SQL Server trên máy của bạn:
-
-```csharp
-public static string ConnectionString { get; set; } =
-    @"Data Source=.;Initial Catalog=QLCuaHangSuaVinamilk;Integrated Security=True;TrustServerCertificate=True";
-```
-
-- Nếu dùng **SQL Server Express**: đổi `Data Source=.` thành `Data Source=.\SQLEXPRESS`
-- Nếu dùng **Visual Studio LocalDB**: đổi `Data Source=.` thành `Data Source=(localdb)\MSSQLLocalDB`
-
-**Bước 3: Mở Solution và chạy chương trình trên Visual Studio 2022**
-1. Mở tệp **`QLCuaHangSuaVinamilk.sln`** bằng **Visual Studio 2022**.
-2. Trong cửa sổ **Solution Explorer**, nhấn chuột phải vào project **`GUI`** → chọn **Set as Startup Project**.
-3. Chọn menu **Build → Rebuild Solution** để Visual Studio tự tải gói NuGet `Microsoft.Data.SqlClient` và biên dịch đủ 4 tầng (`DTO → DAL → BUS → GUI`).
-4. Nhấn **F5** (hoặc nút **Start**) để khởi chạy màn hình đăng nhập `frmDangNhap`.
-
-### 4.3. Tài khoản đăng nhập mẫu (Seed Data)
-
-Mật khẩu mặc định cho tất cả tài khoản là **`123456`** (đã băm SHA-256 trong SQL Server):
-
-| Vai trò | Họ tên nhân viên | Tên đăng nhập | Mật khẩu | Quyền hạn |
-| :--- | :--- | :--- | :--- | :--- |
-| **Quản lý (`Admin`)** | Nguyễn Thừa Khánh | `admin` | `123456` | Toàn quyền (Dashboard, Sản phẩm, Nhập kho, Bán hàng, Nhân viên, Thống kê) |
-| **Bán hàng (`BanHang`)** | Vũ Đức Dương | `banhang` | `123456` | Bán hàng POS FEFO, Tra cứu sản phẩm, Khách hàng thành viên |
-| **Kho (`Kho`)** | Đinh Văn Quang | `kho` | `123456` | Nhập kho & Khai báo lô HSD, Quản lý sản phẩm, Thống kê cận date |
-
----
-
-## 5. Giao diện chạy thực tế của hệ thống
-
-### 5.1. Giao diện Form Đăng nhập hệ thống (`frmDangNhap`)
+### 4.1. Giao diện Form Đăng nhập hệ thống (`frmDangNhap`)
 Xác thực tài khoản qua SHA-256, hỗ trợ phím tắt `Enter` / `Esc`, tùy chọn ghi nhớ đăng nhập và tự động kích hoạt phân quyền sau khi đăng nhập thành công.
 
 ![Giao diện Form Đăng nhập hệ thống](Images/01-frmDangNhap.png)
 
-### 5.2. Giao diện Form Trang chủ tổng quan (`frmMain`)
+### 4.2. Giao diện Form Trang chủ tổng quan (`frmMain`)
 Hiển thị thanh điều hướng cố định bên trái, 4 thẻ chỉ số KPI trong ngày (Doanh thu hôm nay, Số hóa đơn đã lập, Tổng mã sản phẩm đang bán, Số lô cận hạn ≤ 30 ngày), lối tắt tác vụ nhanh (`F2–F5`) và danh sách hóa đơn gần nhất.
 
 ![Giao diện Form Trang chủ tổng quan](Images/02-frmMain.png)
 
-### 5.3. Giao diện Form Quản lý sản phẩm sữa Vinamilk (`frmSanPham`)
+### 4.3. Giao diện Form Quản lý sản phẩm sữa Vinamilk (`frmSanPham`)
 Cho phép tìm kiếm theo mã/tên sản phẩm, lọc theo nhóm sữa, thêm/sửa thông tin quy cách và giá bán niêm yết (`> 0`), hiển thị tổng tồn kho khả dụng cộng dồn từ tất cả các lô còn hạn.
 
 ![Giao diện Form Quản lý sản phẩm sữa Vinamilk](Images/03-frmSanPham.png)
 
-### 5.4. Giao diện Form Quản lý nhập kho và lô hạn sử dụng (`frmNhapKho`)
+### 4.4. Giao diện Form Quản lý nhập kho và lô hạn sử dụng (`frmNhapKho`)
 Hỗ trợ lập phiếu nhập hàng từ tổng kho phân phối Vinamilk, khai báo chi tiết số lô NSX, ngày sản xuất, hạn sử dụng, số lượng và đơn giá nhập; tự động chặn lô cận hạn dưới 30 ngày.
 
 ![Giao diện Form Quản lý nhập kho và lô hạn sử dụng](Images/04-frmNhapKho.png)
 
-### 5.5. Giao diện Form Bán hàng và lập hóa đơn (`frmBanHang`)
+### 4.5. Giao diện Form Bán hàng và lập hóa đơn (`frmBanHang`)
 Chia hai vùng khoa học: bên trái là danh mục sản phẩm sẵn bán kèm giá niêm yết và hạn dùng của lô FEFO ưu tiên xuất; bên phải là giỏ hàng chi tiết, tra cứu SĐT khách hàng thành viên, quy đổi điểm giảm giá và nút Thanh toán & In hóa đơn.
 
 ![Giao diện Form Bán hàng và lập hóa đơn](Images/05-frmBanHang.png)
 
-### 5.6. Giao diện Form Thống kê doanh thu và cảnh báo cận date (`frmThongKe`)
+### 4.6. Giao diện Form Thống kê doanh thu và cảnh báo cận date (`frmThongKe`)
 Lọc doanh thu theo khoảng thời gian, hiển thị biểu đồ cột doanh thu theo từng nhóm sữa, Top sản phẩm bán chạy và bảng cảnh báo lô hàng sắp hết hạn phân tầng màu đỏ (`≤ 10 ngày`) và màu vàng (`11–30 ngày`).
 
 ![Giao diện Form Thống kê doanh thu và cảnh báo cận date](Images/06-frmThongKe.png)
 
 ---
 
-## 6. Bảng kịch bản kiểm thử chức năng (12 Test Cases)
+## 5. Bảng kịch bản kiểm thử chức năng (12 Test Cases)
 
 | Mã TC | Chức năng kiểm thử | Dữ liệu đầu vào / Thao tác | Kết quả mong đợi | Trạng thái |
 | :---: | :--- | :--- | :--- | :---: |
@@ -227,15 +184,3 @@ Lọc doanh thu theo khoảng thời gian, hiển thị biểu đồ cột doanh
 
 ---
 
-## 7. Hướng dẫn đẩy mã nguồn lên GitHub
-
-Giải nén tệp `.zip`, mở **PowerShell / Git Bash** ngay tại thư mục `QLCuaHangSuaVinamilk` (chứa file `QLCuaHangSuaVinamilk.sln`) và chạy:
-
-```bash
-git init
-git add .
-git commit -m "Hoan thien phan mem Quan ly Cua hang Sua Vinamilk (C# WinForms 3 tang)"
-git branch -M main
-git remote add origin https://github.com/<ten-tai-khoan>/<ten-repo>.git
-git push -u origin main
-```
